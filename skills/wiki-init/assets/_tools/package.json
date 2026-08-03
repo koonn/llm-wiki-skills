@@ -1,0 +1,8 @@
+{
+  "name": "{{VAULT_NAME}}-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "vault保守スクリプトの依存管理（node_modules はgit管理外・package-lock.json はコミットする）",
+  "dependencies": {}
+}

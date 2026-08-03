@@ -1,0 +1,19 @@
+node_modules/
+dist/
+
+# backups created by the installer when it moves a pre-existing entry aside
+*.bak-*
+
+# never allow these even if someone copies them in by mistake
+.credentials.json
+settings.local.json
+*.pem
+*.key
+
+# skill-creator eval workspaces
+skills/*-workspace/
+
+# session-local task memos
+.claude/
+
+.DS_Store

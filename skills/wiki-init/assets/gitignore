@@ -1,0 +1,34 @@
+# --- Obsidian ---
+.obsidian/cache
+.obsidian/workspace.json
+.obsidian/graph.json
+.obsidian/plugins/
+.trash/
+.DS_Store
+
+# --- 原典（PDF・書籍）はgitで管理しない ---
+# 容量と著作権のため。実体はファイル同期側（Obsidian Sync等）とバックアップで保持する
+*.pdf
+*.epub
+*.djvu
+
+# --- バイナリはgitで管理しない ---
+/_attachments/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.heic
+*.mp3
+*.m4a
+*.wav
+*.mp4
+*.zip
+
+# --- gitに載せないもの（ファイル同期では同期される） ---
+**/_private/
+
+# --- _tools の依存と秘密（package-lock.json から再現できる／秘密は載せない） ---
+_tools/node_modules/
+_tools/.env
+_tools/.cache/
