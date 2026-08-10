@@ -58,7 +58,7 @@ rather than overwritten.
 | `book-seminar` | Read a book seminar-style across sessions, distilling as you go |
 | `book-seminar-panel` | Same, with several personas as fellow participants |
 | `book-tutor` | Read a book or paper you can't get through alone, with an expert walking you through it |
-| `article-distill` | Read one `05_Raw/Clips/` article in depth and distill your own lessons from it |
+| `article-distill` | Read one `05_Raw/Clips/` article in depth and turn it into if-then rules, habits, and lessons of your own |
 | `persona-generator` | Build a persona prompt for a real person from web research |
 | `persona-updator` | Refresh an existing persona with what happened since |
 | `persona-clipper` | Collect a person's primary sources into their persona folder |
