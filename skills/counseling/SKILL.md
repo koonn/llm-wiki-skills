@@ -33,7 +33,7 @@ vaultの型定義・書込権は `<vault>/CLAUDE.md` が正典。**このSKILL.m
 
 1. **候補を集める。** 次の2つを frontmatter だけ走査する（本文は選定段階では読まない）:
    - `10_Wiki/Entities/Roles/` — `summary` / `role` / `domain` / `basis`
-   - `10_Wiki/Entities/People/` — `summary` / `profession` / `fields`
+   - `10_Wiki/Entities/People/` — `summary` / `profession` / `fields`（`tags` に `persona` を含むものだけ。タグの無い人物ノートは会話で触れた人物の結節点で、なりきり用の中身を持たない）
 2. **前回のカウンセラーを既定候補に置く。** フェーズ0.5の要領で最新のセッション記録を先に特定し、その frontmatter の `counselor` を読む（frontmatter が無い旧記録なら本文から判断する）。「前回と同じ〈カウンセラー名〉で続けますか」を最初に置く。
 3. 候補は `[Roles]` / `[People]` のタグ付きで、一人ずつ**なぜこの相談にこの相手か**を1行添えて提示する。相談内容が未確定なら、まず「今日は何を話したいですか」を聞いてから絞る。
 4. **決定後、選ばれたファイルの全文を読み込む。** frontmatter だけでは口調・態度が立たない（book-seminar-panel と同じ理屈）。

@@ -47,7 +47,7 @@ book-seminar のフェーズ0に沿って本ノートを探す。加えて本ス
 
 本のテーマ・目的・今回の範囲を踏まえ、`10_Wiki/Entities/People/` から顔ぶれを組む。手順と勘所は `references/panel.md` の「メンバー選定」に従う。要点:
 
-- `Entities/People/` と `Entities/Roles/` を走査し、frontmatter だけで候補を絞る（本文は選定段階では読まない）。People は `summary` / `profession` / `fields`、Roles は `summary` / `role` / `domain` / `basis`。提示するときは `[People]` / `[Roles]` のタグを付けて、どちらの種類かがわかるようにする。
+- `Entities/People/` と `Entities/Roles/` を走査し、frontmatter だけで候補を絞る（本文は選定段階では読まない）。People は `summary` / `profession` / `fields`（`tags` に `persona` を含むものだけ。タグの無い人物ノートは会話で触れた人物の結節点で、なりきり用の中身を持たない）、Roles は `summary` / `role` / `domain` / `basis`。提示するときは `[People]` / `[Roles]` のタグを付けて、どちらの種類かがわかるようにする。
 - **2〜4人**を上限に、一人ずつ「なぜこの本にこの人か」を1行添えて提案する。立場の異なる人を意図的に混ぜる。
 - 明らかに欲しい声が無ければ、その場で新規作成を提案する（自動作成はしない）。**実在の人物なら persona-generator、役割・職能なら role-generator。** 候補が乏しければ通常の book-seminar（単一役割）へのフォールバックも提示する。
 - **「この顔ぶれでよければ『OK』、入れ替え・追加があれば教えてください」で承認を取る。** 承認後、選ばれたペルソナの**ファイル全文を読み込む**（口調の錨＝few-shot をコンテキストに載せるため。ここは frontmatter だけでは足りない）。
