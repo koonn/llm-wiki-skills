@@ -47,7 +47,7 @@ rather than overwritten.
 | `wiki-init` | Initialize an empty directory as a vault. Start here. |
 | `wiki-ingest` | Process `06_Seeds/` scratch notes and `05_Raw/Clips/` into the Wiki layer |
 | `wiki-query` | 3-stage search (Concepts → INDEX → full-text) answering with citations |
-| `wiki-lint` | 16-category health check: missing summaries, broken links, orphans, staleness |
+| `wiki-lint` | 18-category health check: missing summaries, broken links, orphans, staleness |
 | `wiki-distill` | Close a finished project/book and promote what's worth keeping |
 | `handover` | Write a session handover note into the right project folder |
 | `lessons-distill` | Rework accumulated lessons into places that actually load at the right time |
@@ -58,6 +58,7 @@ rather than overwritten.
 | `design-review` | Multi-reviewer design doc review with severity ratings |
 | `book-seminar` | Read a book seminar-style across sessions, distilling as you go |
 | `book-seminar-panel` | Same, with several personas as fellow participants |
+| `book-tutor` | Read a hard book or paper with Claude reading ahead, explaining, and checking your understanding |
 | `persona-generator` | Build a persona prompt for a real person from web research |
 | `persona-updator` | Refresh an existing persona with what happened since |
 | `persona-clipper` | Collect a person's primary sources into their persona folder |
