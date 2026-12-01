@@ -51,6 +51,7 @@ rather than overwritten.
 | `wiki-distill` | Close a finished project/book and promote what's worth keeping |
 | `handover` | Write a session handover note into the right project folder |
 | `lessons-distill` | Rework accumulated lessons into places that actually load at the right time |
+| `lessons-to-skill` | Pick the lessons relevant to one skill and weave them into its procedure (the reverse of `lessons-distill`) |
 | `consult` | Think out loud against a role or person persona |
 | `counseling` | Counseling sessions with continuity across sessions |
 | `self-reflection` | Dig into the gap between declared self (`_schema/Self/`) and observed self |

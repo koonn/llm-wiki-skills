@@ -9,6 +9,7 @@ description: >
   「lessons棚卸し」「教訓の棚卸し」「lessons-distill」「lessons.mdを整理して」
   「教訓を落とし込んで」「運用ルールが肥大化した」「教訓が効いていない」。
   1件の教訓を新しく追記するだけなら handover の領分。こちらは既存の蓄積を作り直す操作。
+  スキル1本を起点に関係する教訓をその手順へ織り込むだけなら lessons-to-skill の領分（向きが逆: スキル→教訓）。
 ---
 
 # lessons-distill（教訓の棚卸しと作動化）
