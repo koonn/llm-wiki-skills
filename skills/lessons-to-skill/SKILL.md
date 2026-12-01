@@ -41,7 +41,8 @@ ls -la ~/.claude/skills | grep -- '-> '        # リンク先のリポジトリ�
 ```
 
 - `~/.claude/skills/<名>` は symlink のことが多く、リンク先のリポジトリはスキルごとに違う（`claude-config`・`llm-wiki-skills`・`~/.agents/skills` が混在）。**読み書きするのは `readlink -f` が返す実体**——いま読み込まれているのはそれだけ。
-- 同名のスキルが別のリポジトリにもあれば（例: `handover` は `claude-config` と `llm-wiki-skills` の両方にある）、`diff` を取り、ずれていればボードの冒頭に1行書く。反映は実体にだけ行い、もう一方に揃えるかはオーナーに委ねる。
+- **`claude-config` と `llm-wiki-skills` の両方にあるスキル**（2026-12-01 時点で `book-tutor`・`handover`・`wiki-ingest`・`wiki-lint`・`wiki-query`。一覧の正は `claude-config` の README 冒頭）は、**`claude-config` が正で `llm-wiki-skills` は公開用の写し**。書くのは `claude-config` 側だけで、公開側は直接編集しない（正側が黙って古くなる）。両者の `diff -r` を取り、ずれていればボードの冒頭に1行書く。
+- それ以外に同名のスキルが複数のリポジトリにあれば、`diff` を取ってボードの冒頭に1行書き、揃えるかはオーナーに委ねる。
 - 実体が利用者のリポジトリでない（`~/.agents/skills/` のような他者の配布物・git 管理外）なら、**反映案は出すが書かない**。上流の更新で消える。
 
 ### 2. スキルが通る判断点を列挙する
@@ -87,6 +88,11 @@ SKILL.md と、そこから参照されるファイル（`references/`・`script
   - 教訓の適用範囲が**そのスキルだけ**（例: 「handover の書き込み先解決全般」）なら、それは移設。lessons-distill の手順6と同じく、SKILL.md へ書いてから元の本文を除き、移設・退役ログに墓標を残す: `- L141 → \`handover\` skill の手順へ移設（YYYY-MM-DD）`。番号は永久欠番
   - 適用範囲が**そのスキルより広い**なら、教訓の本文は動かさず、**教訓側には何も書かない**。SKILL.md の `（L37）` が索引になり、反映済みかどうかは手順3の grep で分かる。教訓側に「反映先」を書き足すと、`hooks/` の配送上限（注入本文の文字数）を食い、反映のたびに複数ファイルを直すことになる
 - コミットは実体のリポジトリで、触ったパスだけをステージする。メッセージは `<スキル名>: 教訓 L141・L37 を手順に反映`。push はしない
+- 両方のリポジトリにあるスキル（手順1）は、`claude-config` 側に書いてコミットしてから、`claude-config` のルートで公開側へ写し、公開側でも別にコミットする:
+  ```bash
+  rsync -a --delete skills/<名>/ ~/src/github.com/koonn/llm-wiki-skills/skills/<名>/
+  ```
+  写す前に公開側で `git status --short skills/<名>/` を取り、未コミットの変更があれば写さずにボードへ書いて止める（`--delete` で消える）
 
 ### 6. 書き込み後の確認
 
