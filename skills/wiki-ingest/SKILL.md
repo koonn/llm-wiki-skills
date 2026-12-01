@@ -8,6 +8,8 @@ description: >
   以下のいずれかを言われたら必ずこのスキルを使う:
   「Inbox処理」「インボックス処理」「wiki-ingest」「Inboxを片付けて」「Rawクリップを処理して」。
   weekly-reviewスキルの最後からも呼び出される。
+  Claudeとの会話そのものを送るのは wiki-debrief／wiki-debrief-all（会話は考え終わったものなので、このスキルの領分ではない）。
+  それらが立てたSeeds（`source: claude-chat`/`claude-code`）は`ingested:`付きで作られるため、このスキルの対象にならない。
 ---
 
 # wiki-ingest（Seeds／Rawクリップ処理）
@@ -31,6 +33,8 @@ Glob 06_Seeds/**/*.md
 ```
 
 各ノートのfrontmatterを見て、**`ingested:`フィールドが既に埋まっているものは対象から除外する**（`06_Seeds/`は恒久層で昇格後も現物が残り続けるため、未処理判定をフィールドで持たせないと毎回全件が再提案されてしまう）。対象0件ならその旨を報告して終了する（現状runは頻繁に空振りしてよい）。
+
+**会話から立てたSeedsは扱わない。** frontmatterに `source: claude-chat` / `claude-code` を持つSeedsは、wiki-debrief 系が議事メモ・Research・Wikiへの還流まで済ませたうえで `ingested:` 付きで作る（`<vault>/CLAUDE.md`「会話からの還流」節）。ここで合成先を判定し直すと同じ判断を二重に提案することになる。もし `source:` が会話なのに `ingested:` が空のものがあれば、debrief の書き込みが途中で止まった痕跡なので、合成先は判定せず、ボードの末尾に「wiki-debrief の処理が途中の可能性 N件」として件数とファイル名だけ出す
 
 残った各ノートをReadし、以下を機械的に集める:
 - frontmatter（created, tags, URL等）と本文
