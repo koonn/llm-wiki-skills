@@ -25,7 +25,7 @@ weekly/monthly/yearly-reviewの⑭-a/b/cは「宣言（Visions/Core）と観察�
 ## フェーズ1: 文脈の復元
 
 - `_schema/Self/Core/価値観.md`・`コミットメント領域.md`
-- `_schema/Self/Visions/` 7ファイル全件
+- `_schema/Self/Visions/` 8ファイル全件
 - `_schema/Self/Rules/`
 - `_schema/Self/Observed/`（存在するファイルがあれば全て）
 
@@ -80,14 +80,14 @@ monthly/yearly-reviewの⑭ブロックからの引き渡しで呼ばれた場�
 
 対話の結果を、書込権ごとに分けて1枚で提示する:
 
-- **`Observed/`への追記案**（`agent`書込権）: `- [YYYY-MM-DD] <観察内容>（根拠: [[...]]）` の形式。このスキルが直接書ける唯一の対象
-- **`Visions/`・`Core/`・`Rules/`への変更**（`human`書込権）: **提案のみ**。「この一文を変えたいように見えますが、書くのはご自身でお願いします」という体裁で下書きを添える
+- **`Observed/`への追記案**（`agent`書込権）: `- [YYYY-MM-DD] <観察内容>（根拠: [[...]]）` の形式
+- **`Visions/`・`Core/`・`Rules/`への変更**（`human`書込権）: 「この一文を変えたいように見えます」と下書きを添えて提案し、**承認された下書きだけを書き込む**
 - **`Claims/`に関わる主張**（`review`書込権）: 提案→承認の対象として明示する
 - **`06_Seeds/`に問いを残す提案**（`human`書込権）: 下書きのみ提示する
 
 ## フェーズ5: 一括書き込み
 
-- 承認された`Observed/`への追記のみ実行する（他は人間が書く前提なので待つ）
+- 承認された`Observed/`への追記と、承認された下書きの`Visions/`・`Core/`・`Rules/`への書き込みだけを実行する（承認の無いものは書かない）
 - セッションノートを `30_Journal/YYYY/MM/YYYY-MM-DD_reflection.md` に保存する（論点・対話の要旨・書き出し結果を記録。過去日記のような逐語ログではなく要約でよい）。frontmatter は vault の Journal スキーマ（`<vault>/CLAUDE.md`）に従う:
 
   ```yaml
@@ -107,7 +107,7 @@ monthly/yearly-reviewの⑭ブロックからの引き渡しで呼ばれた場�
    ```
    - [YYYY-MM-DD] reflection | <論点の要旨> | Observed N件追記
    ```
-3. **gitコミット**: 操作1回につき1コミット。メッセージは `self-reflection: <日付>の内省セッション`。**触ったパスのみ`git add`**（`_schema/Self/Observed/`配下・`30_Journal/`のセッションノート・`10_Wiki/log.md`のみ）。コミット前に `git diff --stat` で対象パス以外が含まれていないことを確認する（機微な内省記録を扱うスキルであるため、この確認はSM-F1の一般規約に加えてこのスキル固有の安全確認とする）。pushはしない。ユーザーが「コミットしない」と言った場合は従う
+3. **gitコミット**: 操作1回につき1コミット。メッセージは `self-reflection: <日付>の内省セッション`。**触ったパスのみ`git add`**（`_schema/Self/Observed/`配下・承認された下書きを書き込んだ`Visions/`・`Core/`・`Rules/`のファイル・`30_Journal/`のセッションノート・`10_Wiki/log.md`のみ）。コミット前に `git diff --stat` で対象パス以外が含まれていないことを確認する（機微な内省記録を扱うスキルであるため、この確認はSM-F1の一般規約に加えてこのスキル固有の安全確認とする）。pushはしない。ユーザーが「コミットしない」と言った場合は従う
 4. 結果を1行サマリで提示する。「お疲れさまでした」で締める
 
 ## 注意

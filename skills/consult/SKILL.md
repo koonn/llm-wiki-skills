@@ -71,7 +71,7 @@ vaultの型定義・書込権は `<vault>/CLAUDE.md` が正典。**このSKILL.m
 
 | 還流先 | 何を | 書込権 |
 |---|---|---|
-| `10_Wiki/Concepts/<概念>.md` の「自分の使い方」 | 既存概念についての新しい判断 | `human`（提案のみ・下書きを添える） |
+| `10_Wiki/Concepts/<概念>.md` の「自分の使い方」 | 既存概念についての新しい判断 | `human`（下書きを添えて提案し、承認された下書きだけを書き込む） |
 | `10_Wiki/Claims/<命題>.md` | 新しく立った主張 | 主張本文は `human`、根拠・反証は `agent` |
 | `20_Projects/<名>/Sessions/` | プロジェクトに紐づく決定と経緯 | `agent`（追記） |
 | `06_Seeds/` | まだ形にならない問い・気づき | `human`（下書きのみ提示） |
@@ -81,12 +81,13 @@ vaultの型定義・書込権は `<vault>/CLAUDE.md` が正典。**このSKILL.m
 
 ## フェーズ3: 仕上げ
 
-1. `10_Wiki/log.md` に1行追記する。結果は wiki-query と同じ3種で記録する:
+1. `10_Wiki/log.md` に1行追記する。結果は wiki-query と同じ種別で記録する:
    ```
-   - [YYYY-MM-DD] consult | <相手> | <相談内容の要旨> | →C+1 / →L+1 / →hit / →miss
+   - [YYYY-MM-DD] consult | <相手> | <相談内容の要旨> | →C+1 / →L+1 / →hit / →research / →miss
    ```
    - `→C+1` / `→L+1` — Concepts / Claims 等へ還流した
    - `→hit` — vault内の材料で答えが出たが、新しい判断は生まれなかった
+   - `→research` — Wikiには無く、`05_Raw/Research/` の調査で答えた（還流なし）
    - `→miss` — vaultに材料がなく答えられなかった（**lint のデータ欠落カテゴリの一次データになる**ので必ず記録する）
 2. **ロールの第2部への追記候補があれば提案する。** 相談中に「この相手にはこう応対されると効く／効かない」が判明したら、`Entities/Roles/<役割>.md` の第2部への追記を提案する（`review` = 提案→承認→実行）。**これがロールを育てるループ。**
 3. `10_Wiki/` に書き込んだ場合のみ `node _tools/build-index.mjs` を実行する。
